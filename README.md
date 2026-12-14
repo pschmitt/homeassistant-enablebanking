@@ -42,6 +42,25 @@ copy `custom_components/enablebanking/` into Home Assistant's
 | [Polling and consent](docs/polling-and-consent.md) | Poll limits, cached data and reauthorization |
 | [Changelog](CHANGELOG.md) | Release history |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.enablebanking.url = "github:pschmitt/homeassistant-enablebanking";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.enablebanking.packages.${pkgs.stdenv.hostPlatform.system}.enablebanking
+  ];
+}
+```
+
+Or apply `inputs.enablebanking.overlays.default` and use
+`pkgs.home-assistant-custom-components.enablebanking`.
+
 ## License
 
 [MIT](LICENSE).
